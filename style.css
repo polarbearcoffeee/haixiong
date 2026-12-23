@@ -74,3 +74,43 @@ nav a[aria-current] { color:#ffcb60 }
   from { opacity:.45; transform:translateY(12px) }
   to { opacity:1; transform:translateY(0) }
 }
+
+/* 首頁進場與白熊標誌 */
+.brand img { aspect-ratio:1 }
+@media (prefers-reduced-motion:no-preference) {
+  .brand img { animation:bear-rise 680ms ease-out backwards }
+  .brand:is(:hover,:focus-visible) img { animation:bear-rise 680ms ease-out backwards,bear-nod 620ms ease-in-out }
+  .hero h1,.hero p,.hero .btn,.hero .more {
+    animation:hero-enter 620ms cubic-bezier(.2,.8,.2,1) backwards;
+  }
+  .hero p { animation-delay:100ms }
+  .hero .btn,.hero .more { animation-delay:180ms }
+  .hero aside img { animation:bear-rise 900ms 80ms ease-out backwards }
+  .hero aside::before { animation:ring-open 1100ms cubic-bezier(.2,.7,.2,1) backwards }
+  .hero aside::after { animation:orbit-open 1050ms cubic-bezier(.22,.8,.22,1) backwards }
+  @media (hover:hover) and (pointer:fine) {
+    .hero aside:hover img { animation:bear-rise 900ms 80ms ease-out backwards,bear-nod 720ms ease-in-out }
+  }
+}
+@keyframes hero-enter {
+  from { opacity:.15; translate:0 18px }
+  to { opacity:1; translate:0 0 }
+}
+@keyframes bear-rise {
+  0% { opacity:.2; transform:translateY(8%) scale(.82) rotate(-6deg) }
+  62% { opacity:1; transform:translateY(-1%) scale(1.035) rotate(1deg) }
+  100% { transform:none }
+}
+@keyframes bear-nod {
+  0%,100% { transform:none }
+  40% { transform:translateY(2%) rotate(-6deg) }
+  72% { transform:translateY(-1%) rotate(2deg) }
+}
+@keyframes ring-open {
+  from { opacity:0; transform:rotate(-65deg) scale(.8) }
+  to { opacity:1; transform:none }
+}
+@keyframes orbit-open {
+  from { opacity:0; transform:rotate(-110deg) scale(.68) }
+  to { opacity:1; transform:rotate(-33deg) scale(1) }
+}
