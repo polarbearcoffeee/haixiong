@@ -33,3 +33,31 @@ if (sections.every(Boolean)) {
   new ResizeObserver(resizeMenu).observe(nav);
   window.addEventListener('scroll', followScroll, { passive:true });
 }
+
+const choices = document.querySelector('.choices');
+if (choices) {
+  const buttons = [...choices.querySelectorAll('button')];
+  function selectPlan(selected) {
+    for (const button of buttons) {
+      const on = button === selected;
+      button.setAttribute('aria-pressed', String(on));
+      document.getElementById(button.getAttribute('aria-controls')).hidden = !on;
+    }
+  }
+  choices.hidden = false;
+  selectPlan(buttons[0]);
+  buttons.forEach(button => button.addEventListener('click', () => selectPlan(button)));
+  const estimate = document.getElementById('estimate');
+  const output = estimate.querySelector('output');
+  function calculate() {
+    const [count, before, after] = [...estimate.querySelectorAll('input')].map(input => input.valueAsNumber);
+    const hours = count * (before - after) / 60;
+    const amount = Math.abs(hours).toLocaleString('zh-TW', {maximumFractionDigits:2});
+    output.value = !estimate.checkValidity() || !Number.isFinite(hours)
+      ? '請填寫有效的件數與時間'
+      : hours === 0 ? '每月工時相同' : '每月預估' + (hours > 0 ? '節省 ' : '增加 ') + (amount === '0' ? '不到 0.01' : amount) + ' 小時';
+  }
+  estimate.addEventListener('submit', event => event.preventDefault());
+  estimate.addEventListener('input', calculate);
+  calculate();
+}

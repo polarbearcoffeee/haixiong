@@ -122,3 +122,51 @@ nav a[aria-current] { color:#ffcb60 }
   #cafe { grid-template-columns:100%; gap:24px }
   #cafe iframe { height:290px }
 }
+
+/* 海熊企業方案 */
+:root { --gold:#e9c382; --ink:#091922; --line:#d6d5cb }
+header,footer { background:var(--ink) }
+.night { background:radial-gradient(ellipse at 76% 55%,#10384c,transparent 48%),var(--ink) }
+h1,h2,.story h3 { font-family:"Songti TC","Noto Serif TC",serif; letter-spacing:.015em; text-wrap:balance }
+em,small,.night label,nav a[aria-current] { color:var(--gold) }
+.btn,.menu-marker { background:var(--gold) }
+.btn { box-shadow:inset 0 1px 1px #ffffff70; color:#101d24 }
+.hero p { line-height:1.95; color:#ced9dd }
+.hero aside { border-color:#e9c38260 }
+.hero aside::before { border-color:#e9c38288 }
+.hero aside img { box-shadow:0 0 70px #05121e70 }
+#services>label,#notes>label,#cafe label,.card b { color:#845919 }
+#services h2 { font-size:clamp(26px,3vw,42px) }
+.choices:not([hidden]) { display:flex; gap:6px; flex-wrap:wrap; margin:0 0 28px; border-bottom:1px solid var(--line); padding-bottom:16px }
+.choices button { cursor:pointer; background:transparent; color:#274352; line-height:1.5; font-family:inherit; font-size:16px; font-weight:600; padding:12px 22px; border:0; border-radius:28px }
+.choices button:hover { background:#eee7d8 }
+.choices button[aria-pressed=true] { background:var(--ink); color:var(--gold) }
+.choices button:focus-visible,input:focus-visible { outline:3px solid #298287; outline-offset:2px }
+.pane { min-height:300px }
+.card { display:flex; flex-direction:column; border-color:var(--line); background:linear-gradient(145deg,#fff,#fcfaf4) }
+.card p { flex:1; margin:0 0 22px }
+.pane ol,#estimate { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; padding:0 }
+.pane ol { list-style:none; counter-reset:step }
+.pane li { border-top:2px solid #c9a468; padding:18px 0; counter-increment:step }
+.pane li::before { content:'0' counter(step); color:#845919; font:18px monospace }
+.pane strong { display:block; font-size:21px; margin:10px 0 }
+#estimate label { color:var(--ink); font:600 16px/1.6 sans-serif; letter-spacing:0 }
+#estimate input { display:block; width:100%; padding:12px; font-size:20px; margin-top:6px; border:1px solid #8a999d; border-radius:10px; color:var(--ink) }
+#estimate output { grid-column:1/-1; color:#81550f; font-size:24px; font-weight:bold; overflow-wrap:anywhere }
+.story { margin-top:36px; padding:clamp(24px,4vw,50px); border-radius:20px; background:linear-gradient(115deg,#0a1c26,#10374a); color:#fffbef; display:flex; gap:28px; justify-content:space-between; align-items:center }
+.story label,.story a { color:var(--gold) }
+.story p { max-width:650px; color:#d1dfe4; margin:0 }
+.story a { flex:none; display:inline-block; border-bottom:1px solid #e9c38270; padding:8px 0 }
+@media(max-width:850px){
+  .story { flex-direction:column; align-items:start }
+  .choices:not([hidden]) { display:grid; grid-template-columns:1fr 1fr }
+  .choices button { padding:11px 4px }
+  .pane ol,#estimate { grid-template-columns:1fr; gap:12px }
+  .pane { min-height:0 }
+  .hero h1 { font-size:clamp(31px,9.7vw,52px) }
+}
+@media(prefers-reduced-motion:no-preference){
+  .pane:not([hidden]) { animation:menu-arrive 340ms ease-out }
+  .choices button { transition:transform 300ms cubic-bezier(.2,1.5,.4,1),background-color 200ms,color 200ms }
+  .choices button:active { transform:scale(.95); transition-duration:85ms }
+}
