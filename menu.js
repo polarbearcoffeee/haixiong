@@ -47,7 +47,10 @@ if (choices) {
   choices.hidden = false;
   selectPlan(buttons[0]);
   buttons.forEach(button => button.addEventListener('click', () => selectPlan(button)));
-  const estimate = document.getElementById('estimate');
+}
+
+const estimate = document.getElementById('estimate');
+if (estimate) {
   const output = estimate.querySelector('output');
   function calculate() {
     const [count, before, after] = [...estimate.querySelectorAll('input')].map(input => input.valueAsNumber);
