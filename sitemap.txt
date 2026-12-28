@@ -5,6 +5,9 @@ https://polarbearcoffeee.github.io/haixiong/change.html
 https://polarbearcoffeee.github.io/haixiong/reply.html
 https://polarbearcoffeee.github.io/haixiong/handoff.html
 https://polarbearcoffeee.github.io/haixiong/pilot.html
+https://polarbearcoffeee.github.io/haixiong/restaurant-prep.html
+https://polarbearcoffeee.github.io/haixiong/restaurant-inventory.html
+https://polarbearcoffeee.github.io/haixiong/line-booking.html
 https://polarbearcoffeee.github.io/haixiong/haixiong-story.html
 https://polarbearcoffeee.github.io/haixiong/cafe-labor.html
 https://polarbearcoffeee.github.io/haixiong/restaurant-cost.html
